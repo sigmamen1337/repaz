@@ -1,0 +1,20 @@
+name: SundBit
+version: '${project.version}'
+main: ru.sundbit.SundBit
+api-version: '26.3'
+description: Winter head cosmetics (Java + Bedrock via Geyser)
+commands:
+  sundbit:
+    description: Меню зимней косметики
+    usage: /sundbit [list|equip <id> [игрок]|remove [игрок]|reload]
+    aliases: [cosmetics, hat]
+permissions:
+  sundbit.use:
+    description: Открывать меню и надевать косметику
+    default: true
+  sundbit.admin:
+    description: Выдавать косметику другим и перезагружать конфиг
+    default: op
+  sundbit.cosmetic.*:
+    description: Вся платная косметика
+    default: op

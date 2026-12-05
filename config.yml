@@ -1,0 +1,106 @@
+# ============ SundBit — зимняя косметика ============
+# model — число custom_model_data, оно ДОЛЖНО совпадать с sundbit_mappings.json (Geyser).
+# permission — пусто = доступно всем; иначе нужно это право (например через LuckPerms).
+# particle — частицы вокруг головы (только простые: SNOWFLAKE, END_ROD, CLOUD ...). Пусто = без частиц.
+# slot — клетка в меню (0-26).
+
+# Какой предмет надевается на голову (на нём висит custom_model_data). Должен совпадать с ресурспаком и sundbit_mappings.json.
+base-item: PAPER
+
+# Косметика НЕ занимает слот шлема: настоящий шлем можно носить вместе с ней.
+# mode: overlay = косметика показывается как "виртуальный шлем" (работает у Java и Bedrock/Geyser, РЕКОМЕНДУЕТСЯ)
+#       display = отдельная сущность на голове (только Java, Bedrock её не увидит)
+mode: overlay
+# Как часто (в тиках) обновлять вид косметики
+check-interval-ticks: 5
+
+overlay:
+  # Показывать косметику самому владельцу в 3-м лице: bedrock = только Bedrock-игрокам (рекомендуется),
+  # all = всем (у Java-клиента в инвентаре в слоте шлема будет мелькать косметика), none = никому
+  show-self: bedrock
+  # true = если на игроке настоящий шлем, косметика не показывается (иначе она заменяет шлем визуально)
+  hide-when-real-helmet: false
+
+# Настройки режима display (только если mode: display)
+display:
+  # Высота относительно макушки (минус = ниже)
+  offset-y: -0.16
+  # Размер косметики на голове
+  scale: 0.586
+  # Повернуть модель на 180° (если смотрит "задом наперёд", поставьте false)
+  turn-180: true
+  # VERTICAL = лицом к смотрящему, FIXED = не поворачивается
+  billboard: VERTICAL
+
+particles:
+  enabled: true
+  interval-ticks: 10
+  count: 2
+
+menu:
+  title: "&b❄ Зимняя косметика ❄"
+  remove-slot: 22
+  remove-name: "&cСнять косметику"
+
+messages:
+  prefix: "&b❄ &fSundBit &8» &r"
+  equipped: "&aВы надели: %name%"
+  removed: "&eКосметика снята."
+  no-access: "&cЭта косметика вам недоступна."
+  no-permission: "&cНет прав."
+  players-only: "&cТолько для игроков."
+  player-not-found: "&cИгрок не найден."
+  unknown-cosmetic: "&cТакой косметики нет. Список: /sundbit list"
+  reloaded: "&aКонфиг SundBit перезагружен."
+
+cosmetics:
+  snow_beanie:
+    name: "&bЗимняя шапка"
+    model: 1001
+    permission: ""
+    particle: SNOWFLAKE
+    slot: 10
+    lore:
+      - "&7Тёплая шапка с помпоном."
+  santa_hat:
+    name: "&cКолпак Деда Мороза"
+    model: 1002
+    permission: ""
+    particle: SNOWFLAKE
+    slot: 11
+    lore:
+      - "&7Новогоднее настроение."
+  reindeer_antlers:
+    name: "&6Рога оленя"
+    model: 1004
+    permission: ""
+    particle: SNOWFLAKE
+    slot: 12
+    lore:
+      - "&7Упряжка Деда Мороза."
+  frost_earmuffs:
+    name: "&fМорозные наушники"
+    model: 1006
+    permission: ""
+    particle: SNOWFLAKE
+    slot: 14
+    lore:
+      - "&7Чтобы уши не мёрзли."
+  ice_crown:
+    name: "&3Ледяная корона"
+    model: 1003
+    permission: "sundbit.cosmetic.ice_crown"
+    particle: END_ROD
+    slot: 15
+    lore:
+      - "&7Корона вечной зимы."
+      - "&eТребуется право sundbit.cosmetic.ice_crown"
+  snowflake_halo:
+    name: "&9Снежный нимб"
+    model: 1005
+    permission: "sundbit.cosmetic.snowflake_halo"
+    particle: END_ROD
+    slot: 16
+    lore:
+      - "&7Вращающийся снежный нимб."
+      - "&eТребуется право sundbit.cosmetic.snowflake_halo"
